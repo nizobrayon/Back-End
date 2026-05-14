@@ -1,13 +1,9 @@
-import express from "express";
+import express from 'express';
+import typeController from '../controller/typeController.js';
 
 const router = express.Router();
-router.get("/", (req, res) => {
-  res.send("Lista de tipos");
-});
 
-router.post("/", (req, res) => {
-  const dados = req.body;
-  res.send(`Tipo criado: ${JSON.stringify(dados)}`);
-});
+router.get('/', typeController.getAll);
+router.post('/', typeController.create);
 
 export default router;
