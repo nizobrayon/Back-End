@@ -18,4 +18,17 @@ const create = async (req, res) => {
   res.status(201).json(newType);
 };
 
-export default { getAll, create };
+const remove = async (req, res) => {
+  const deletedType = await typeModel.remove(req.params.id);
+
+  if (!deletedType) {
+    return res.status(404).json({
+      message: 'Tipo não encontrado'
+    });
+  }
+res.status(200).json({
+  message: 'Tipo deletado com sucesso',
+});
+};
+
+export default { getAll, create, remove};

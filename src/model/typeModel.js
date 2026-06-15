@@ -14,10 +14,21 @@ const create = async (name) => {
   );
 
   return result.rows[0];
+
 };
 
+//deletar tipo
+const remove = async (id) => {
+  const result = await pool.query('DELETE FROM tipos WHERE id_tipos = $1 RETURNING*',
+    [id]
+  );
+
+  return result.rows[0];
+
+}
 
 export default {
   getAll,
-  create
+  create,
+  remove
 };
