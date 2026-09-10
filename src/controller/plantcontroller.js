@@ -34,4 +34,40 @@ res.status(200).json({
 });
 }
 
-export default { getAll, create, remove};
+const getById = async (req, res) => {
+
+    const plant = await plantModel.getById(
+        req.params.id
+    );
+
+    if (!plant) {
+        return res.status(404).json({
+            message: 'Planta não encontrada'
+        });
+    }
+res.status(200).json(plant);
+};
+
+const update = async (req, res) => {
+
+    const {nome, preco, quantidade, id_tipos} = req.body;
+
+    if (!nome || !preco || !quantidade || !id_tipos) {
+        return res.status(400).json({
+            message: 'Todos os caompo são obrigatorios'
+        });
+    }
+
+    const updatedPlant = await plantModel.update(
+        req.params.id, nome, preco, quantidade, id_tipos
+    );
+
+    if (!updatedPlant) {
+        return res.status(404).json({
+            message: 'Planta não encontrada'
+        });
+    }
+    res.status(200).json(updatedPlant);
+};
+
+export default { getAll, create, remove, getById, update};

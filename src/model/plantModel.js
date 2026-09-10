@@ -22,8 +22,34 @@ const remove = async (id) => {
   return result.rows[0];
 };
 
+const getById = async (id) => {
+  const result = await pool.query(
+    'SELECT * FROM plantas WHERE id_plants = $1',
+    [id]
+  );
+
+  return result.rows[0];
+};
+
+const update = async (id, nome, preco, quantidade, id_tipos) => {
+  
+  const result = await pool.query(
+    `UPDATE plantas
+    SET nome = $1,
+      preco = $2,
+      quantidade = $3,
+      id_tipos = $4
+    WHERE id_plants = $5
+    RETURNING *`,
+    [nome, preco, quantidade, id_tipos, id]
+  );
+  return result.rows[0];
+}
+
 export default {
   getAll,
   create,
-  remove
+  remove,
+  getById,
+  update
 };
